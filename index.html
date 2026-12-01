@@ -53,6 +53,28 @@
             </div>
         </main>
     </div>
+        <!-- Подключение Firebase -->
+        <script type="module">
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+            import { getDatabase } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    
+            const firebaseConfig = {
+                apiKey: "AIzaSyDwDvyOrZ8OGco1MNJLIxUneuQ--nobby-E",
+                authDomain: "routine-quest-app.firebaseapp.com",
+                databaseURL: "https://routine-quest-app-default-rtdb.firebaseio.com",
+                projectId: "routine-quest-app",
+                storageBucket: "routine-quest-app.firebasestorage.app",
+                messagingSenderId: "726477009444",
+                appId: "1:726477009444:web:d191e37bdaf3cbf9f1deb1"
+            };
+    
+            const app = initializeApp(firebaseConfig);
+            window.db = getDatabase(app);
+        </script>
+    
+        <script src="script.js"></script>
+    </body>
+    </html>
     <script src="script.js"></script>
 </body>
 </html>
