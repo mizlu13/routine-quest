@@ -1,0 +1,77 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+    margin: 0;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+}
+
+.app-container { width: 100%; max-width: 400px; }
+header { text-align: center; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #0f3460; }
+h1 { margin: 0 0 15px 0; font-size: 24px; color: #e94560; }
+h2 { font-size: 18px; color: #533483; margin-top: 25px; border-bottom: 1px solid #533483; padding-bottom: 5px; }
+
+/* Выбор пользователя */
+.user-selector { display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; }
+.user-btn {
+    background: #16213e; color: #888; border: 2px solid #16213e; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-size: 14px; transition: all 0.2s;
+}
+.user-btn.active { border-color: #e94560; color: white; background: #0f3460; }
+
+.score-board {
+    background: #16213e; padding: 10px 20px; border-radius: 20px; display: inline-block; font-weight: bold; font-size: 18px; border: 1px solid #e94560;
+}
+#score { color: #e94560; font-size: 22px; margin-left: 10px; }
+
+/* История */
+.history-btn {
+    display: block; margin: 10px auto; background: #533483; color: white; border: none; padding: 5px 15px; border-radius: 15px; cursor: pointer; font-size: 12px;
+}
+.history-panel {
+    background: #16213e; border: 1px solid #533483; border-radius: 10px; padding: 10px; margin-top: 10px; text-align: left; font-size: 13px; max-height: 150px; overflow-y: auto;
+}
+
+/* Карточки */
+.task-item, .shop-item {
+    background: #16213e; padding: 15px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid #e94560; transition: transform 0.2s, opacity 0.2s;
+}
+.task-item:hover { transform: translateX(5px); }
+.shop-item { border-left-color: #533483; }
+
+button {
+    background: #e94560; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.2s;
+}
+button:hover { background: #ff6b81; }
+button:disabled { background: #555; cursor: not-allowed; }
+
+.task-item.done { opacity: 0.5; border-left-color: #555; }
+.task-item.done button { background: #555; cursor: not-allowed; }
+
+.task-info { display: flex; align-items: center; gap: 10px; flex: 1; flex-wrap: wrap; }
+.task-icon { font-size: 20px; background: #0f3460; padding: 4px 8px; border-radius: 8px; }
+.task-category { font-size: 10px; background: #533483; color: white; padding: 2px 6px; border-radius: 4px; margin-left: 5px; }
+
+/* Кнопка удаления */
+.delete-btn {
+    background: transparent; color: #e94560; border: none; font-size: 16px; cursor: pointer; padding: 0 5px; transition: color 0.2s; width: auto;
+}
+.delete-btn:hover { color: #ff6b81; background: transparent; }
+
+/* Поля ввода */
+.add-item-container { display: flex; gap: 5px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+.add-item-container input, .add-item-container select {
+    padding: 10px; border-radius: 8px; border: 1px solid #533483; background: #16213e; color: #e0e0e0; outline: none; font-size: 13px;
+}
+#new-task-name, #new-shop-name { flex: 2; min-width: 100px; }
+#new-task-reward, #new-shop-cost { flex: 1; max-width: 60px; }
+#new-task-category { flex: 1; max-width: 90px; background: #0f3460; }
+
+/* Анимация */
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+.pop-animation { animation: pop 0.3s ease; }

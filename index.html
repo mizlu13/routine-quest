@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routine Quest</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Routine Quest 🎮</h1>
+            
+            <div class="user-selector">
+                <button id="btn-me" class="user-btn active" onclick="setUser('Михаил')">👨 Михаил</button>
+                <button id="btn-her" class="user-btn" onclick="setUser('Аня')">👩 Аня</button>
+            </div>
+
+            <div class="score-board">
+                <span>Баллы <span id="current-user-name">Михаила</span>:</span>
+                <span id="score">0</span>
+            </div>
+            
+            <button class="history-btn" onclick="toggleHistory()">📜 История</button>
+            <div id="history-panel" class="history-panel" style="display: none;"></div>
+        </header>
+
+        <main>
+            <h2>Ежедневные задачи</h2>
+            <div id="task-list" class="task-list"></div>
+
+            <!-- Добавление задачи -->
+            <div class="add-item-container">
+                <input type="text" id="new-task-name" placeholder="Новая задача...">
+                <select id="new-task-category">
+                    <option value="Дом">🏠 Дом</option>
+                    <option value="Кухня">🍳 Кухня</option>
+                    <option value="Гигиена">🧼 Гигиена</option>
+                </select>
+                <input type="number" id="new-task-reward" placeholder="Баллы" min="1">
+                <button onclick="addNewTask()">+</button>
+            </div>
+
+            <h2>Магазин наград</h2>
+            <div id="shop-list" class="shop-list"></div>
+
+            <!-- Добавление награды -->
+            <div class="add-item-container">
+                <input type="text" id="new-shop-name" placeholder="Новая награда...">
+                <input type="number" id="new-shop-cost" placeholder="Цена" min="1">
+                <button onclick="addNewShopItem()">+</button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
